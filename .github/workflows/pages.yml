@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -23,13 +23,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Replace initial repository history with sanitized site snapshot
-        shell: bash
-        run: |
-          git checkout --orphan sanitized-site
-          git add -A
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Publish sanitized WhatsApp chat analyzer"
-          git push origin HEAD:main --force
       - name: Setup Pages
         uses: actions/configure-pages@v5
         with:
