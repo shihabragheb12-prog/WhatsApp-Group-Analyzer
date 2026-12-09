@@ -37,8 +37,24 @@ h2{font-size:17px;margin:0 0 14px;display:flex;align-items:center;gap:8px}.sub{c
 .up{text-align:center;cursor:pointer;display:block;border:2px dashed var(--ln);border-radius:16px;padding:16px;color:var(--mu);font-size:13px}.up:hover,.up.on{border-color:var(--ac);color:var(--tx)}.up b{color:var(--ac)}
 .err{color:#d6453d;font-size:14px;margin:6px 0}.foot{text-align:center;color:var(--mu);font-size:12px;margin-top:18px}
 </style>
-</head>
-<body><div class="w">
+<style>
+#passwordGate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg)}
+.gate-card{width:min(100%,390px);background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:28px;text-align:center;box-shadow:0 12px 40px #0002}
+.gate-card h2{margin:4px 0 8px}.gate-card p{color:var(--mu);margin:0 0 18px}
+.gate-card input{width:100%;padding:14px;border:1px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--tx);font-size:20px;text-align:center;letter-spacing:5px}
+.gate-card button{width:100%;margin-top:12px;padding:13px;border:0;border-radius:12px;background:var(--ac);color:white;font-size:16px;font-weight:700}
+#passwordError{color:#d6453d;margin-top:10px;font-size:14px}
+.w{display:none}
+.w>.card:has(#chatFile){display:none}
+</style></head>
+<body>
+<div id="passwordGate"><form class="gate-card" id="passwordForm">
+<div style="font-size:38px;margin-bottom:8px">🔒</div><h2>اللجنة العليا للخروجة</h2>
+<p>اكتب كلمة السر عشان تشوف إحصائيات الجروب</p>
+<input id="sitePassword" type="password" inputmode="numeric" autocomplete="off" placeholder="كلمة السر" aria-label="كلمة السر" required>
+<button type="submit">دخول</button><div id="passwordError" role="alert"></div>
+</form></div>
+<div class="w" id="dashboard">
 <div class="hero"><h1 id="ttl">اللجنة العليا للخروجة</h1><p id="sub">ارفع ملف تصدير محادثة واتساب بصيغة TXT لتحليل الإحصائيات</p><button class="tg" id="tg">🌓</button></div>
 <div class="card">
 <label class="up" id="uploadLabel" for="chatFile">📂 <b>اضغط هنا لاختيار ملف محادثة واتساب TXT</b><br>التحليل بيتم داخل المتصفح على جهازك والملف مش بيترفع على أي سيرفر</label>
@@ -105,7 +121,7 @@ function analyzeChat(text){
   return{total:msgs.length,calls,sys,first:dk[0],last:dk[dk.length-1],activeDays:dk.length,users:U,hours,wd,days:Object.fromEntries(dk.map(k=>[k,days[k]])),words:top(W,40),emoji:top(E,12),pairs:top(pairs,8)};
 }
 
-const PRE=null;
+const PRE={"total":2303,"calls":14,"sys":9,"first":"2026-09-03","last":"2026-12-09","activeDays":61,"users":{"Malak Essam":{"msgs":375,"words":1245,"chars":6699,"media":{"image":24,"sticker":21,"voice":1,"video":2,"audio":0},"starts":8,"replies":224,"hours":[37,12,31,73,0,3,0,33,0,0,2,2,0,2,14,5,4,12,4,11,6,12,67,45],"wd":[68,11,64,19,75,68,70],"emoji":{"😂":354,"❤":13,"🥳":1},"w":{"هموت":26,"علي":13,"والله":12,"بقي":10,"دلوقتي":6,"عايزة":6,"اكيد":5,"عندي":5},"longest":23,"links":0,"night":153,"morning":36},"kenzy Mohamed":{"msgs":53,"words":77,"chars":474,"media":{"image":33,"sticker":1,"voice":0,"video":0,"audio":0},"starts":1,"replies":15,"hours":[4,39,0,0,0,0,0,0,0,0,0,0,0,5,2,0,0,0,1,0,2,0,0,0],"wd":[9,17,0,2,1,24,0],"emoji":{"❤":20,"😂":14,"🥳":3,"😔":1,"🫶":1,"😘":1},"w":{"تغيير":2,"سنه":1,"وانت":1,"درينيي":1,"مال":1,"اكتوبر":1,"كدا":1,"انقذناكي":1},"longest":9,"links":0,"night":43,"morning":0},"Malak Baha":{"msgs":268,"words":820,"chars":4137,"media":{"image":0,"sticker":15,"voice":4,"video":0,"audio":0},"starts":2,"replies":162,"hours":[11,6,29,30,0,0,0,2,1,0,0,0,4,2,0,6,5,5,6,15,6,5,90,45],"wd":[34,4,32,23,100,58,17],"emoji":{"😂":53,"😭":17,"🥳":9,"🙊":1,"🙉":1,"🙈":1},"w":{"هموت":9,"والله":8,"همووت":5,"اقسم":4,"ياحياتي":4,"دلوقتي":4,"بكرا":4,"ونبي":4},"longest":14,"links":0,"night":76,"morning":3},"Raneeeemmm":{"msgs":89,"words":268,"chars":1263,"media":{"image":1,"sticker":10,"voice":1,"video":0,"audio":0},"starts":2,"replies":57,"hours":[1,3,29,8,0,0,0,0,1,0,0,0,0,0,1,0,3,1,5,1,3,0,31,2],"wd":[4,5,1,6,34,1,38],"emoji":{"🥳":3},"w":{"والله":6,"كدا":5,"وانت":2,"كتير":2,"علي":2,"حوسو":2,"قلبي":2,"برايفت":2},"longest":12,"links":0,"night":41,"morning":1},"Muhammad Eldrene":{"msgs":749,"words":3124,"chars":16355,"media":{"image":66,"sticker":12,"voice":25,"video":9,"audio":0},"starts":48,"replies":330,"hours":[65,25,62,67,1,0,0,0,0,0,0,6,25,28,35,22,26,10,26,42,25,29,139,116],"wd":[74,50,80,71,164,132,178],"emoji":{"😂":124,"♥":18,"🚨":17,"🙁":3,"😅":2,"✨":2},"w":{"والله":13,"علي":11,"ازاي":11,"الود":11,"بجد":9,"يبنتي":9,"الف":9,"احا":8},"longest":238,"links":1,"night":220,"morning":0},"Habiba":{"msgs":431,"words":1841,"chars":9317,"media":{"image":9,"sticker":31,"voice":5,"video":1,"audio":0},"starts":9,"replies":202,"hours":[8,7,0,6,0,0,3,52,9,2,6,2,4,50,38,11,1,17,3,8,13,28,59,104],"wd":[98,18,19,19,120,111,46],"emoji":{"😂":45,"😭":2,"🙏":1,"😗":1,"♥":1},"w":{"بجد":16,"والله":13,"علي":12,"النهاردة":7,"انتوا":7,"دريني":7,"اقسم":6,"بالله":6},"longest":123,"links":0,"night":21,"morning":64},"Shehab":{"msgs":338,"words":1393,"chars":6995,"media":{"image":10,"sticker":2,"voice":2,"video":4,"audio":0},"starts":2,"replies":250,"hours":[18,1,25,36,1,0,1,38,0,0,0,0,1,1,5,3,2,1,4,5,2,12,101,81],"wd":[69,10,41,8,128,63,19],"emoji":{"😂":88,"✨":2,"⏱":1,"📍":1,"🎾":1,"❗":1},"w":{"علي":18,"كدا":16,"فعلا":12,"دلوقتي":11,"ايوا":10,"والله":8,"ملك":7,"اجازة":7},"longest":28,"links":3,"night":81,"morning":39}},"hours":[144,93,176,220,2,3,4,125,11,2,8,10,34,88,95,47,41,46,49,82,57,86,487,393],"wd":[356,115,237,148,622,457,368],"days":{"2026-09-03":5,"2026-09-04":56,"2026-09-06":9,"2026-09-08":2,"2026-09-10":113,"2026-09-11":4,"2026-09-12":3,"2026-09-14":15,"2026-09-17":24,"2026-09-18":1,"2026-09-22":164,"2026-09-23":6,"2026-09-27":222,"2026-09-28":5,"2026-09-29":20,"2026-09-30":23,"2026-10-01":40,"2026-10-02":5,"2026-10-03":181,"2026-10-04":7,"2026-10-05":9,"2026-10-07":15,"2026-10-08":2,"2026-10-10":5,"2026-10-11":21,"2026-10-12":7,"2026-10-21":11,"2026-10-30":286,"2026-10-31":71,"2026-11-01":10,"2026-11-03":37,"2026-11-04":38,"2026-11-05":13,"2026-11-06":27,"2026-11-07":19,"2026-11-08":22,"2026-11-09":4,"2026-11-11":8,"2026-11-12":195,"2026-11-13":78,"2026-11-14":66,"2026-11-15":39,"2026-11-16":1,"2026-11-17":4,"2026-11-18":6,"2026-11-19":7,"2026-11-21":4,"2026-11-22":11,"2026-11-23":38,"2026-11-24":2,"2026-11-25":16,"2026-11-26":3,"2026-11-28":19,"2026-11-29":15,"2026-11-30":27,"2026-12-01":4,"2026-12-02":12,"2026-12-03":220,"2026-12-07":9,"2026-12-08":4,"2026-12-09":13},"words":[["والله",61],["علي",59],["هموت",44],["بجد",35],["دلوقتي",30],["كدا",28],["ملك",21],["مين",21],["ازاي",19],["اقسم",19],["بالله",19],["دريني",19],["فعلا",19],["واحد",19],["فين",18],["عندي",17],["بهاء",15],["احا",15],["كمان",15],["اكيد",15],["عايز",14],["دول",14],["الود",14],["يوم",13],["كام",13],["بقي",13],["عادي",12],["الناس",12],["عليا",12],["اسمها",12],["حلو",12],["يبنتي",12],["تمام",11],["كتير",11],["ايوا",11],["انتوا",11],["الله",11],["اول",11],["وانت",10],["حتي",10]],"emoji":[["😂",678],["❤",33],["♥",19],["😭",19],["🥳",17],["🚨",17],["✨",4],["🙁",3],["😅",2],["🙊",1],["🙉",1],["🙈",1]],"pairs":[["Muhammad Eldrene→Shehab",100],["Shehab→Muhammad Eldrene",99],["Muhammad Eldrene→Habiba",87],["Habiba→Muhammad Eldrene",80],["Muhammad Eldrene→Malak Essam",73],["Malak Essam→Muhammad Eldrene",72],["Malak Essam→Habiba",55],["Habiba→Shehab",52]]};
 const COL=['#1f9d6b','#e8833a','#4c7be0','#d64f8a','#8a5cd6','#d1a220','#2aa7b8','#7a8a3a'];
 const DN=['الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'];
 const $=id=>document.getElementById(id);
@@ -196,4 +212,15 @@ $('chatFile').addEventListener('change', async (event) => {
   }
 });
 </script>
-</body></html>
+<script>
+document.getElementById('passwordForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ if(document.getElementById('sitePassword').value==='2030'){
+  document.getElementById('passwordGate').style.display='none';
+  document.getElementById('dashboard').style.display='block';
+ }else{
+  document.getElementById('passwordError').textContent='كلمة السر غير صحيحة، حاول تاني';
+  document.getElementById('sitePassword').select();
+ }
+});
+</script></body></html>
