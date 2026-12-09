@@ -218,6 +218,7 @@ document.getElementById('passwordForm').addEventListener('submit',function(e){
  if(document.getElementById('sitePassword').value==='2030'){
   document.getElementById('passwordGate').style.display='none';
   document.getElementById('dashboard').style.display='block';
+  if (typeof PRE !== 'undefined' && PRE) render(PRE, 'اللجنة العليا للخروجة');
  }else{
   document.getElementById('passwordError').textContent='كلمة السر غير صحيحة، حاول تاني';
   document.getElementById('sitePassword').select();
