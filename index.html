@@ -123,8 +123,8 @@ function render(s,title){
   const nd=Math.max(1,Math.round((new Date(s.last)-new Date(s.first))/864e5)+1);
   const media=n=>Object.values(U[n].media).reduce((a,b)=>a+b,0);
   const totMedia=names.reduce((a,n)=>a+media(n),0);
-  $('ttl').textContent='📊 تحليل '+(title||'الجروب');
-  $('sub').textContent=`من ${s.first} لحد ${s.last} • ${nd} يوم`;
+  $('ttl').textContent='اللجنة العليا للخروجة';
+  $('sub').textContent=`إحصائيات المحادثة من ${s.first} لحد ${s.last} • ${nd} يوم`;
   const best=(f,min)=>{let b=null,bv=-1;for(const n of names){if(min&&U[n].msgs<min)continue;const v=f(n);if(v>bv){bv=v;b=n}}return[b,bv]};
   const aw=[
     ['👑','الأنشط',...best(n=>U[n].msgs),v=>fmt(v)+' رسالة'],
@@ -185,9 +185,9 @@ $('chatFile').addEventListener('change', async (event) => {
     const text = await file.text();
     if (!text.trim()) throw new Error('الملف فارغ');
     const stats = analyzeChat(text);
-    if (!stats.total) throw new Error('ملقتش رسائل قابلة للتحليل. تأكد إن الملف صادر من واتساب وبالصيغة المدعومة');
+    if (!stats.total || !Object.keys(stats.users || {}).length) throw new Error('ملقتش رسائل قابلة للتحليل. تأكد إن الملف TXT صادر من واتساب وبالصيغة المدعومة');
     ISPRE = false;
-    render(stats, 'محادثة واتساب');
+    render(stats, 'اللجنة العليا للخروجة');
     $('fileName').textContent = 'تم تحليل: ' + file.name + ' — ' + stats.total.toLocaleString('en-US') + ' رسالة';
     $('uploadLabel').classList.add('on');
     $('out').scrollIntoView({behavior:'smooth', block:'start'});
